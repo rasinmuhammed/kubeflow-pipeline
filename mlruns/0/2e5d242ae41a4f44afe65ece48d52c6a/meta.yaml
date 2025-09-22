@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/muhammedrasin/colorectal-cancer-prediction/mlruns/0/2e5d242ae41a4f44afe65ece48d52c6a/artifacts
+end_time: 1758559249586
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 2e5d242ae41a4f44afe65ece48d52c6a
+run_name: bold-horse-841
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1758559239002
+status: 3
+tags: []
+user_id: muhammedrasin
