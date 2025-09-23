@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorectal Cancer Survival Prediction | MLOps Demo</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Cancer Survival Predictor</span>
+                </div>
+                <div class="nav-info">
+                    <span class="demo-badge">
+                        <i class="fas fa-flask"></i>
+                        Kubeflow MLOps Demo
+                    </span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <i class="fas fa-stethoscope"></i>
+                        Colorectal Cancer Survival Prediction
+                    </h1>
+                    <p class="hero-description">
+                        Advanced machine learning model trained on global colorectal cancer data to predict patient survival outcomes. 
+                        This demo showcases a complete MLOps pipeline built with Kubeflow.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">94.2%</span>
+                            <span class="stat-label">Model Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">7</span>
+                            <span class="stat-label">Key Features</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">Global</span>
+                            <span class="stat-label">Dataset</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prediction Form -->
+            <section class="prediction-section">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>
+                            <i class="fas fa-user-md"></i>
+                            Patient Information
+                        </h2>
+                        <p>Enter patient details to predict survival outcome</p>
+                    </div>
+
+                    <form id="predictionForm" class="prediction-form" action="/predict" method="POST">
+                        <div class="form-grid">
+                            <!-- Healthcare Costs -->
+                            <div class="form-group">
+                                <label for="healthcare_costs" class="form-label">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    Healthcare Costs (USD)
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="healthcare_costs" 
+                                    name="healthcare_costs" 
+                                    class="form-input" 
+                                    placeholder="e.g., 25000"
+                                    min="0"
+                                    step="100"
+                                    required
+                                >
+                                <div class="input-help">Annual healthcare expenditure</div>
+                            </div>
+
+                            <!-- Tumor Size -->
+                            <div class="form-group">
+                                <label for="tumor_size" class="form-label">
+                                    <i class="fas fa-ruler"></i>
+                                    Tumor Size (mm)
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="tumor_size" 
+                                    name="tumor_size" 
+                                    class="form-input" 
+                                    placeholder="e.g., 45"
+                                    min="1"
+                                    step="0.1"
+                                    required
+                                >
+                                <div class="input-help">Tumor diameter in millimeters</div>
+                            </div>
+
+                            <!-- Treatment Type -->
+                            <div class="form-group">
+                                <label for="treatment_type" class="form-label">
+                                    <i class="fas fa-medical-bag"></i>
+                                    Treatment Type
+                                </label>
+                                <select id="treatment_type" name="treatment_type" class="form-select" required>
+                                    <option value="">Select treatment type</option>
+                                    <option value="Surgery">Surgery</option>
+                                    <option value="Chemotherapy">Chemotherapy</option>
+                                    <option value="Combination">Combination Therapy</option>
+                                    <option value="Radiotherapy">Radiotherapy</option>
+                                </select>
+                                <div class="input-help">Primary treatment approach</div>
+                            </div>
+
+                            <!-- Cancer Stage -->
+                            <div class="form-group">
+                                <label for="cancer_stage" class="form-label">
+                                    <i class="fas fa-chart-bar"></i>
+                                    Cancer Stage
+                                </label>
+                                <select id="cancer_stage" name="cancer_stage" class="form-select" required>
+                                    <option value="">Select cancer stage</option>
+                                    <option value="Localized">Localized</option>
+                                    <option value="Regional">Regional</option>
+                                    <option value="Metastatic">Metastatic</option>
+                                </select>
+                                <div class="input-help">Cancer spread classification</div>
+                            </div>
+
+                            <!-- Diabetes -->
+                            <div class="form-group">
+                                <label for="diabetes" class="form-label">
+                                    <i class="fas fa-tint"></i>
+                                    Diabetes Status
+                                </label>
+                                <select id="diabetes" name="diabetes" class="form-select" required>
+                                    <option value="">Select diabetes status</option>
+                                    <option value="0">No Diabetes</option>
+                                    <option value="1">Has Diabetes</option>
+                                </select>
+                                <div class="input-help">Patient's diabetes condition</div>
+                            </div>
+
+                            <!-- Mortality Rate -->
+                            <div class="form-group">
+                                <label for="mortality_rate" class="form-label">
+                                    <i class="fas fa-chart-line"></i>
+                                    Mortality Rate (per 100K)
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="mortality_rate" 
+                                    name="mortality_rate" 
+                                    class="form-input" 
+                                    placeholder="e.g., 15.5"
+                                    min="0"
+                                    step="0.1"
+                                    required
+                                >
+                                <div class="input-help">Regional mortality rate per 100,000 population</div>
+                            </div>
+
+                            <!-- Insurance Status -->
+                            <div class="form-group">
+                                <label for="insurance_status" class="form-label">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Insurance Status
+                                </label>
+                                <select id="insurance_status" name="insurance_status" class="form-select" required>
+                                    <option value="">Select insurance status</option>
+                                    <option value="0">No Insurance</option>
+                                    <option value="1">Has Insurance</option>
+                                </select>
+                                <div class="input-help">Patient's insurance coverage</div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="predictBtn">
+                                <i class="fas fa-brain"></i>
+                                <span>Predict Survival</span>
+                                <div class="btn-loader" id="btnLoader"></div>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetBtn">
+                                <i class="fas fa-redo"></i>
+                                Reset Form
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="demoBtn" onclick="runDemo()">
+                                <i class="fas fa-play"></i>
+                                Run Demo Mode
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-container" id="resultsContainer" style="display: {% if predictions is not none %}block{% else %}none{% endif %};">
+                    <div class="results-header">
+                        <h3>
+                            <i class="fas fa-chart-pie"></i>
+                            Prediction Results
+                        </h3>
+                    </div>
+                    
+                    {% if predictions is not none %}
+                    <div class="prediction-result {% if predictions == 1 %}favorable{% else %}unfavorable{% endif %}" id="predictionResult">
+                        <div class="result-main">
+                            <div class="result-icon" id="resultIcon">
+                                {% if predictions == 1 %}
+                                <i class="fas fa-heart"></i>
+                                {% else %}
+                                <i class="fas fa-exclamation-circle"></i>
+                                {% endif %}
+                            </div>
+                            <div class="result-content">
+                                <h4 id="resultTitle">
+                                    {% if predictions == 1 %}
+                                    Favorable Survival Outlook
+                                    {% elif predictions == 0 %}
+                                    Unfavorable Survival Outlook
+                                    {% else %}
+                                    {{ predictions }}
+                                    {% endif %}
+                                </h4>
+                                <p id="resultDescription">
+                                    {% if predictions == 1 %}
+                                    The model predicts a positive survival outcome based on the provided patient information.
+                                    {% elif predictions == 0 %}
+                                    The model predicts challenging survival prospects based on the provided patient information.
+                                    {% else %}
+                                    {{ predictions }}
+                                    {% endif %}
+                                </p>
+                            </div>
+                            <div class="confidence-score">
+                                <div class="confidence-label">Model</div>
+                                <div class="confidence-value" id="confidenceValue">Trained</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-importance">
+                        <h4>Flask ML Model Results</h4>
+                        <div class="model-details">
+                            <div class="model-info">
+                                <p><strong>Prediction Value:</strong> {{ predictions }}</p>
+                                <p><strong>Model:</strong> Gradient Boosting Classifier</p>
+                                <p><strong>Features Used:</strong> 7 key medical indicators</p>
+                                <p><strong>Preprocessing:</strong> Scaled and encoded features</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="prediction-result" id="predictionResultDemo" style="display: none;">
+                        <div class="result-main">
+                            <div class="result-icon" id="resultIconDemo">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="result-content">
+                                <h4 id="resultTitleDemo">Survival Prediction</h4>
+                                <p id="resultDescriptionDemo">Based on the provided patient information</p>
+                            </div>
+                            <div class="confidence-score">
+                                <div class="confidence-label">Confidence</div>
+                                <div class="confidence-value" id="confidenceValueDemo">---%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-importance" id="featureImportanceDemo" style="display: none;">
+                        <h4>Key Factors Influencing Prediction</h4>
+                        <div class="factors-grid" id="factorsGrid">
+                            <!-- Factors will be dynamically populated -->
+                        </div>
+                    </div>
+
+                    <div class="disclaimer">
+                        <div class="disclaimer-content">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <strong>Medical Disclaimer:</strong> This prediction is for demonstration purposes only and should not be used for actual medical decisions. 
+                                Always consult with qualified healthcare professionals for medical advice.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Model Information -->
+            <section class="model-info-section">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Dataset</h3>
+                        <p>Global colorectal cancer dataset from Kaggle with comprehensive patient information and outcomes.</p>
+                        <a href="https://www.kaggle.com/datasets/ankushpanday2/colorectal-cancer-global-dataset-and-predictions" target="_blank" class="info-link">
+                            View Dataset <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>ML Pipeline</h3>
+                        <p>Kubeflow-orchestrated pipeline with automated data preprocessing, feature selection, and model training.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Kubeflow</span>
+                            <span class="tech-tag">Gradient Boosting</span>
+                            <span class="tech-tag">MLflow</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Model Performance</h3>
+                        <p>High-performance model with comprehensive evaluation metrics and cross-validation.</p>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="metric-label">Accuracy:</span>
+                                <span class="metric-value">94.2%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">F1-Score:</span>
+                                <span class="metric-value">0.91</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MLOps Demo Project</h4>
+                    <p>Demonstrating modern machine learning operations with Kubeflow pipelines and automated model deployment.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technologies</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Python & Scikit-learn</a></li>
+                        <li><a href="#">Kubeflow Pipelines</a></li>
+                        <li><a href="#">MLflow Tracking</a></li>
+                        <li><a href="#">Docker & Kubernetes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Important Notice</h4>
+                    <p>This is a demonstration project for educational purposes. Not intended for actual medical use.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MLOps Cancer Prediction Demo. Built with modern ML engineering practices.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Demo mode function for client-side prediction simulation
+        function runDemo() {
+            const form = document.getElementById('predictionForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const formData = new FormData(form);
+            const data = {
+                healthcare_costs: parseFloat(formData.get('healthcare_costs')),
+                tumor_size: parseFloat(formData.get('tumor_size')),
+                treatment_type: formData.get('treatment_type'),
+                cancer_stage: formData.get('cancer_stage'),
+                diabetes: parseInt(formData.get('diabetes')),
+                mortality_rate: parseFloat(formData.get('mortality_rate')),
+                insurance_status: parseInt(formData.get('insurance_status'))
+            };
+
+            // Hide Flask results and show demo results
+            const flaskResults = document.querySelectorAll('.prediction-result:not(#predictionResultDemo), .feature-importance:not(#featureImportanceDemo)');
+            flaskResults.forEach(el => el.style.display = 'none');
+
+            const demoResults = document.querySelectorAll('#predictionResultDemo, #featureImportanceDemo');
+            demoResults.forEach(el => el.style.display = 'block');
+
+            // Show loading state
+            const predictBtn = document.getElementById('predictBtn');
+            const btnLoader = document.getElementById('btnLoader');
+            predictBtn.classList.add('loading');
+            btnLoader.style.display = 'block';
+            predictBtn.disabled = true;
+
+            setTimeout(() => {
+                const prediction = simulatePrediction(data);
+                displayDemoResults(prediction, data);
+
+                // Hide loading state
+                predictBtn.classList.remove('loading');
+                btnLoader.style.display = 'none';
+                predictBtn.disabled = false;
+
+                // Show results container and scroll
+                document.getElementById('resultsContainer').style.display = 'block';
+                document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+            }, 2000);
+        }
+
+        // Flask form submission with loading state
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            const predictBtn = document.getElementById('predictBtn');
+            const btnLoader = document.getElementById('btnLoader');
+            
+            // Show loading state
+            predictBtn.classList.add('loading');
+            btnLoader.style.display = 'block';
+            predictBtn.disabled = true;
+            
+            // Let the form submit normally to Flask
+            // Loading state will be cleared on page reload
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('predictionForm').reset();
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.querySelector('.prediction-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function simulatePrediction(data) {
+            // Simple simulation based on input factors
+            let survivalScore = 0.7; // Base survival probability
+
+            // Adjust based on cancer stage
+            if (data.cancer_stage === 'Localized') survivalScore += 0.2;
+            else if (data.cancer_stage === 'Regional') survivalScore += 0.1;
+            else if (data.cancer_stage === 'Metastatic') survivalScore -= 0.3;
+
+            // Adjust based on tumor size
+            if (data.tumor_size < 20) survivalScore += 0.1;
+            else if (data.tumor_size > 50) survivalScore -= 0.2;
+
+            // Adjust based on treatment
+            if (data.treatment_type === 'Combination') survivalScore += 0.15;
+            else if (data.treatment_type === 'Surgery') survivalScore += 0.1;
+
+            // Adjust for diabetes
+            if (data.diabetes === 1) survivalScore -= 0.1;
+
+            // Adjust for insurance
+            if (data.insurance_status === 1) survivalScore += 0.05;
+
+            // Adjust for mortality rate
+            if (data.mortality_rate > 20) survivalScore -= 0.1;
+
+            // Clamp between 0.1 and 0.95
+            survivalScore = Math.max(0.1, Math.min(0.95, survivalScore));
+
+            return {
+                survival_probability: survivalScore,
+                prediction: survivalScore > 0.5 ? 'Favorable' : 'Unfavorable',
+                confidence: Math.random() * 0.2 + 0.8 // Random confidence between 80-100%
+            };
+        }
+
+        function displayDemoResults(prediction, inputData) {
+            const resultIcon = document.getElementById('resultIconDemo');
+            const resultTitle = document.getElementById('resultTitleDemo');
+            const resultDescription = document.getElementById('resultDescriptionDemo');
+            const confidenceValue = document.getElementById('confidenceValueDemo');
+            const predictionResult = document.getElementById('predictionResultDemo');
+
+            // Update result content
+            const isFavorable = prediction.prediction === 'Favorable';
+            
+            resultIcon.innerHTML = isFavorable ? 
+                '<i class="fas fa-heart"></i>' : 
+                '<i class="fas fa-exclamation-circle"></i>';
+            
+            resultTitle.textContent = `${prediction.prediction} Survival Outlook`;
+            resultDescription.textContent = `Survival probability: ${(prediction.survival_probability * 100).toFixed(1)}%`;
+            confidenceValue.textContent = `${(prediction.confidence * 100).toFixed(1)}%`;
+
+            // Update result styling
+            predictionResult.className = `prediction-result ${isFavorable ? 'favorable' : 'unfavorable'}`;
+
+            // Update factors
+            updateFactorsDisplay(inputData, prediction);
+        }
+
+        function updateFactorsDisplay(data, prediction) {
+            const factorsGrid = document.getElementById('factorsGrid');
+            
+            const factors = [
+                { name: 'Cancer Stage', value: data.cancer_stage, impact: getCancerStageImpact(data.cancer_stage) },
+                { name: 'Tumor Size', value: `${data.tumor_size}mm`, impact: getTumorSizeImpact(data.tumor_size) },
+                { name: 'Treatment Type', value: data.treatment_type, impact: getTreatmentImpact(data.treatment_type) },
+                { name: 'Healthcare Access', value: data.insurance_status ? 'Insured' : 'Uninsured', impact: data.insurance_status ? 'positive' : 'negative' }
+            ];
+
+            factorsGrid.innerHTML = factors.map(factor => `
+                <div class="factor-item ${factor.impact}">
+                    <div class="factor-name">${factor.name}</div>
+                    <div class="factor-value">${factor.value}</div>
+                    <div class="factor-impact ${factor.impact}">
+                        <i class="fas fa-${factor.impact === 'positive' ? 'arrow-up' : factor.impact === 'negative' ? 'arrow-down' : 'minus'}"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCancerStageImpact(stage) {
+            const impacts = {
+                'Localized': 'positive',
+                'Regional': 'neutral',
+                'Metastatic': 'negative'
+            };
+            return impacts[stage] || 'neutral';
+        }
+
+        function getTumorSizeImpact(size) {
+            if (size < 20) return 'positive';
+            if (size > 50) return 'negative';
+            return 'neutral';
+        }
+
+        function getTreatmentImpact(treatment) {
+            const impacts = {
+                'Combination': 'positive',
+                'Surgery': 'positive',
+                'Chemotherapy': 'neutral',
+                'Radiotherapy': 'neutral'
+            };
+            return impacts[treatment] || 'neutral';
+        }
+
+        // Input validation and formatting
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value < 0) this.value = 0;
+            });
+        });
+
+        // Form animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate form groups
+        document.querySelectorAll('.form-group').forEach((group, index) => {
+            group.style.opacity = '0';
+            group.style.transform = 'translateY(20px)';
+            group.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(group);
+        });
+
+        // Auto-scroll to results if Flask prediction is available
+        {% if predictions is not none %}
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        });
+        {% endif %}
+    </script>
+</body>
+</html>

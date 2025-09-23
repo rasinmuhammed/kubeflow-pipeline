@@ -63,7 +63,7 @@ class DataProcessing:
                     "Chi2 Score" : chi2_selector.scores_
                 }).sort_values(by='Chi2 Score' , ascending=False)
             
-            top_features = chi2_scores.head(5)["Feature"].tolist()
+            top_features = chi2_scores.head(7)["Feature"].tolist()
             self.selected_features = top_features
             logger.info(f"Selected features are : {self.selected_features}")
 
@@ -110,7 +110,7 @@ class DataProcessing:
         X_train , X_test , y_train, y_test = self.split_and_scale_data()
         self.save_data_and_scaler(X_train , X_test , y_train, y_test)
 
-        logger.info("Data Processing Pipline execusted sucesfuly....")
+        logger.info("Data Processing Pipline execusted succesfully....")
 
 if __name__=="__main__":
     input_path = "artifacts/raw/data.csv"
